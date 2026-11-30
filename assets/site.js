@@ -424,7 +424,8 @@
     if (pk) { RD.store.set('rdsf-pick', +pk.getAttribute('data-pick')); RD.renderCart(); var again2 = RD.$('#cart [data-pick="' + pk.getAttribute('data-pick') + '"]'); again2 && again2.focus(); return; }
     if (e.target.closest('[data-checkout]')) { var nt = RD.$('#cart .note'); nt.hidden = false; }
   });
-  RD.renderCart();
+  /* Draw the cart once the whole script has run, so every helper it calls exists. */
+  Promise.resolve().then(function () { RD.renderCart(); });
   window.addEventListener('storage', function (e) { if (e.key === KC) { cart = RD.store.get(KC, []).filter(valid); RD.renderCart(); } });
 
   /* ---------- shared tile markup: price first, flat white ---------- */
