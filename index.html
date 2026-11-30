@@ -9,11 +9,11 @@
 <link rel="icon" href="logo/ra-tile-black-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=sf3">
+<link rel="stylesheet" href="assets/site.css?v=sf4">
 <link rel="preload" as="image" href="https://cdn.shopify.com/s/files/1/0549/6638/6775/files/talos1.png?width=600">
 <script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rdsf-sale',m[1]);if(localStorage.getItem('rdsf-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
-<script src="assets/data.js?v=sf3" defer></script>
-<script src="assets/site.js?v=sf3" defer></script>
+<script src="assets/data.js?v=sf4" defer></script>
+<script src="assets/site.js?v=sf4" defer></script>
 <style>
 /* home: hero PC, budget tiles, build your own, then the sale floor */
 .top{display:grid;gap:8px;padding-top:12px}
@@ -58,9 +58,6 @@
 .wsb .list a span{font:600 17px/1 var(--f);font-variant-numeric:tabular-nums;white-space:nowrap}
 .wsb .list li{padding:6px 0}
 .wsb .list li:last-child{border-bottom:0}
-.proof{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border-radius:4px;overflow:hidden}
-.proof li{display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--tile);font:500 16px/1.35 var(--ft)}
-.proof .ic{width:24px;height:24px;color:var(--ink2)}
 .reads{display:grid;gap:8px}
 .reads a{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;background:var(--tile);border-radius:4px;overflow:hidden;padding-right:12px}
 .reads .im{aspect-ratio:4/3;background:var(--dark)}
@@ -68,8 +65,7 @@
 .reads a:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 @media (min-width:700px){
   .cg{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .proof{grid-template-columns:repeat(4,1fr)}
-  .reads{grid-template-columns:1fr 1fr}
+    .reads{grid-template-columns:1fr 1fr}
 }
 @media (min-width:1024px){
   .top{grid-template-columns:minmax(0,1fr) 300px 280px;grid-template-rows:360px;gap:16px;padding-top:24px}
@@ -187,14 +183,9 @@
     </section>
   </div>
 
-  <section class="sec" aria-label="Why Radium">
-    <ul class="proof">
-      <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Built in Yarraville, Melbourne</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>3-year warranty, parts and labour</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Lifetime tech support</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>Free shipping on PCs over $1,000</li>
-    </ul>
-  </section>
+  <div class="sec" id="trust"></div>
+
+  <div class="sec" id="revs"></div>
 
   <section class="sec" aria-labelledby="rd">
     <div class="sh"><h2 class="h2" id="rd">Before you buy</h2></div>
@@ -224,6 +215,8 @@ document.addEventListener('DOMContentLoaded', function () {
     return '<a href="gear.html?cat=' + c + '"><span class="im fit">' + RD.pic(RD.item(show), { alt: '', w: 400 }) + '</span><span class="lb"><b>' + D.gcat[c] + '</b><span class="f">From ' + RD.fmt(lo) + '</span></span></a>';
   }).join('');
   RD.$('#sets').innerHTML = D.sets.map(RD.setCard).join('');
+  RD.$('#trust').innerHTML = RD.trustStrip();
+  RD.$('#revs').innerHTML = RD.reviewsBand('reviews');
   RD.$('#packs').innerHTML = D.themes.map(function (t) {
     return '<a href="pc.html?id=talos-prime#addons"><span class="im"><img src="' + D.cdn + t.img + '?width=400" alt="' + RD.esc(t.alt) + '" loading="lazy"></span><span class="lb"><b>' + t.name + '</b><span class="num">+' + RD.fmt(t.price) + '</span></span></a>';
   }).join('');

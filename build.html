@@ -9,12 +9,12 @@
 <link rel="icon" href="logo/ra-tile-black-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=sf3">
+<link rel="stylesheet" href="assets/site.css?v=sf4">
 <script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rdsf-sale',m[1]);if(localStorage.getItem('rdsf-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
-<script src="assets/data.js?v=sf3" defer></script>
-<script src="assets/site.js?v=sf3" defer></script>
-<script src="assets/builder-data.js?v=sf3" defer></script>
-<script src="assets/builder.js?v=sf3" defer></script>
+<script src="assets/data.js?v=sf4" defer></script>
+<script src="assets/site.js?v=sf4" defer></script>
+<script src="assets/builder-data.js?v=sf4" defer></script>
+<script src="assets/builder.js?v=sf4" defer></script>
 <style>
 /* the builder: one step open at a time, a live total in the sticky bar (phone) or the summary column (desktop) */
 body{padding-bottom:96px}
@@ -168,11 +168,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var parts = RB.cartLine(b, s).parts;
     return '<div class="sum"><div class="stop"><span class="im"><img src="' + RB.img(b, 300) + '" alt=""></span><div><h2>' + esc(b.name) + ' custom</h2><b class="num tot" data-total>' + RD.fmt(t) + '</b>' +
       '<p class="ap">or 4 × <b>$' + q4.toLocaleString('en-AU', { minimumFractionDigits: q4 % 1 ? 2 : 0, maximumFractionDigits: 2 }) + '</b> with Afterpay or PayPal</p></div></div>' +
-      '<ul class="ticks"><li>' + RD.icon('truck') + esc(SH.range) + '</li><li>' + RD.icon('shield') + '3-year warranty, parts and labour</li><li>' + RD.icon('check') + 'Built and tested in Yarraville</li></ul>' +
+      '<ul class="ticks"><li>' + RD.icon('truck') + esc(SH.range) + '</li><li>' + RD.icon('shield') + '3-year warranty, parts and labour</li><li>' + RD.icon('check') + 'Built and tested in Yarraville</li></ul>' + RD.rateLine() +
       '<button class="btn" type="button" data-addb' + (done ? '' : ' disabled aria-describedby="why-' + where + '"') + '>' + (editId ? 'Update cart' : 'Add to cart') + '</button>' +
       (done ? '' : '<p class="why" id="why-' + where + '">Choose Windows to finish your build. <button type="button" data-go="os">Go to Windows</button></p>') +
       '<dl class="plist">' + parts.map(function (p) { return '<div><dt>' + esc(p[0]) + '</dt><dd>' + esc(p[1]) + '</dd></div>'; }).join('') + '</dl>' +
-      '<div class="share"><button class="tlink" type="button" data-share>Save and share this build</button><a class="tlink muted" href="builder.html">Start again</a></div></div>';
+      '<div class="share"><button class="tlink" type="button" data-share>Save and share this build</button><a class="tlink muted" href="builder.html">Start again</a></div>' + RD.talk() + '</div>';
   }
   function fpsPanel() {
     var g = RB.opt(b, 'gpu', s.gpu);

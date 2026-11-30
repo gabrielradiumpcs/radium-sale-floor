@@ -9,11 +9,11 @@
 <link rel="icon" href="logo/ra-tile-black-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=sf3">
+<link rel="stylesheet" href="assets/site.css?v=sf4">
 <script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rdsf-sale',m[1]);if(localStorage.getItem('rdsf-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
-<script src="assets/data.js?v=sf3" defer></script>
-<script src="assets/site.js?v=sf3" defer></script>
-<script src="assets/pdp.js?v=sf3" defer></script>
+<script src="assets/data.js?v=sf4" defer></script>
+<script src="assets/site.js?v=sf4" defer></script>
+<script src="assets/pdp.js?v=sf4" defer></script>
 <style>
 /* product page: photo gallery, white buy block, roomy option rows, gear, specs, sticky bar */
 .crumb{display:none}
@@ -99,7 +99,7 @@
 .acc>.opts{padding:2px 0 16px}
 .acc.big .al{font:500 18px/1.3 var(--f)}
 .acc.big p{padding:0 0 18px;color:var(--ink2);max-width:640px;line-height:1.5}
-.more{display:grid;gap:8px;margin-top:8px}
+.more{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
 .shd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
 .shd h2{margin:0}
 .shd .link{font-size:15px}
@@ -124,6 +124,11 @@
 .dock .nm{display:none}
 .dock .l{white-space:nowrap}
 .dock .btn{width:150px}
+.buy .trust-s{margin-top:14px}
+.setb{width:100%;margin-top:16px;font-size:16px}
+.rvw{padding-top:16px}
+.rvw .revs .h2{font-size:19px}
+.blk>.shd+.cmp{margin-top:8px}
 @media (min-width:700px){
   .gs{height:440px}
   .gcs{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -149,7 +154,7 @@
   .fpsg{grid-template-columns:repeat(4,minmax(0,1fr))}
   .fpsg dd{font-size:28px}
   .packs{grid-template-columns:repeat(4,1fr)}
-  .more{grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .more{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
   .more .wide{grid-column:1/-1}
   .cmp{max-width:860px;gap:16px}
   .cmp a{padding:12px}

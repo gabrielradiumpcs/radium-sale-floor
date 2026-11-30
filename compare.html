@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Compare PCs | Radium concept demo</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="logo/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=sf4">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rdsf-sale',m[1]);if(localStorage.getItem('rdsf-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?v=sf4" defer></script>
+<script src="assets/site.js?v=sf4" defer></script>
+<style>
+.cp{padding-top:12px}
+.pick{display:grid;gap:8px;margin-top:12px}
+.pick select{height:52px}
+.cards{display:grid;gap:8px;margin-top:12px}
+.cc{background:var(--tile);border-radius:4px;overflow:hidden}
+.cc .im{aspect-ratio:16/10}
+.cc .tx{padding:14px 16px 16px}
+.cc h2{font:500 19px/1.25 var(--f)}
+.cc .num.pr{display:block;font-size:26px;margin-top:4px}
+.cc dl{margin-top:10px;border-top:1px solid var(--rule)}
+.cc dl div{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.4}
+.cc dt{color:var(--ink2)}
+.cc dd{margin:0}
+.cc .btn{margin-top:14px}
+.same{margin-top:12px;font-size:15px;color:var(--ink2)}
+.tbl{display:none}
+@media (min-width:1024px){
+ .cp{padding-top:24px}
+ .pick{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+ .cards{display:none}
+ .tbl{display:table;width:100%;margin-top:16px;border-collapse:collapse;background:var(--tile);border-radius:4px;table-layout:fixed}
+ .tbl th,.tbl td{padding:12px 16px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top;font-size:16px;line-height:1.4}
+ .tbl thead td{vertical-align:bottom}
+ .tbl thead .im{aspect-ratio:16/10;border-radius:4px;margin-bottom:10px}
+ .tbl thead b{display:block;font:500 19px/1.25 var(--f)}
+ .tbl th{width:180px;color:var(--ink2);font-weight:400}
+ .tbl .num{font-size:24px}
+}
+</style>
+</head>
+<body data-nav="">
+<div id="hdr"></div>
+<main id="main">
+<div class="wrap cp">
+  <h1 class="h1">Compare PCs</h1>
+  <div class="pick" id="pick"></div>
+  <div class="cards" id="cards"></div>
+  <table class="tbl" id="tbl"></table>
+  <p class="same" id="same"></p>
+</div>
+</main>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var all = RD.gaming.concat(RD.workstations).slice().sort(function (a, b) { return a.price - b.price; });
+  var ids = (RD.param('ids') || 'talos-core,talos-prime,delta-core-black').split(',').filter(RD.find).slice(0, 3);
+  while (ids.length < 2) ids.push(all[ids.length].id);
+  function rows(ps) {
+    var R = [['Price', function (p) { return RD.fmt(p.price); }], ['Graphics', function (p) { return p.gpu; }], ['Processor', function (p) { return p.cpu; }], ['Memory', function (p) { return p.ram + ' GB ' + p.ramType; }],
+      ['Storage', function (p) { return p.sto + ' TB NVMe SSD'; }], ['Case', function (p) { return p.cs; }], ['Fans', function (p) { return p.fans ? p.fans + ' \u00d7 120 mm' : ''; }]];
+    RD.D.games.forEach(function (g) { R.push([g.name + ' at 1440p', function (p) { return p.fps ? p.fps[g.k][1] + ' fps, estimated' : 'Not estimated'; }]); });
+    R.push(['Ships', function (p) { return RD.ship(p).short; }]);
+    var diff = [], same = [];
+    R.forEach(function (r) { var v = ps.map(r[1]); (v.every(function (x) { return x === v[0]; }) ? same : diff).push([r[0], v]); });
+    return { diff: diff, same: same };
+  }
+  function render() {
+    var ps = ids.map(RD.find), r = rows(ps);
+    RD.$('#pick').innerHTML = [0, 1, 2].map(function (i) {
+      return '<div><label class="sr" for="p' + i + '">PC ' + (i + 1) + '</label><select class="inp" id="p' + i + '" data-i="' + i + '">' + (i === 2 ? '<option value="">Add a third PC</option>' : '') +
+        all.map(function (p) { return '<option value="' + p.id + '"' + (ids[i] === p.id ? ' selected' : '') + '>' + RD.esc(p.name) + ', ' + RD.fmt(p.price) + '</option>'; }).join('') + '</select></div>';
+    }).join('');
+    RD.$('#cards').innerHTML = ps.map(function (p, i) {
+      return '<article class="cc"><span class="im' + RD.fit(p) + '">' + RD.pic(p, { alt: '' }) + '</span><div class="tx"><h2>' + RD.esc(p.name) + '</h2><dl>' +
+        r.diff.map(function (d) { return '<div><dt>' + d[0] + '</dt><dd>' + RD.esc(d[1][i]) + '</dd></div>'; }).join('') + '</dl><a class="btn" href="' + RD.url(p) + '">View this PC</a></div></article>';
+    }).join('');
+    RD.$('#tbl').innerHTML = '<thead><tr><th scope="col"><span class="sr">PC</span></th>' + ps.map(function (p) { return '<td><span class="im' + RD.fit(p) + '">' + RD.pic(p, { alt: '' }) + '</span><b><a href="' + RD.url(p) + '">' + RD.esc(p.name) + '</a></b></td>'; }).join('') + '</tr></thead><tbody>' +
+      r.diff.map(function (d) { return '<tr><th scope="row">' + d[0] + '</th>' + d[1].map(function (v, i) { return '<td' + (d[0] === 'Price' ? ' class="num"' : '') + '>' + RD.esc(v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+    RD.$('#same').textContent = r.same.length ? 'The same on all: ' + r.same.map(function (s) { return s[0].toLowerCase() + ' (' + s[1][0] + ')'; }).join(', ') + '.' : '';
+    history.replaceState(null, '', 'compare.html?ids=' + ids.join(','));
+  }
+  RD.$('#pick').addEventListener('change', function (e) {
+    var i = +e.target.getAttribute('data-i'), v = e.target.value;
+    if (!v) ids = ids.slice(0, 2); else { ids[i] = v; ids = ids.filter(function (x, k) { return x && ids.indexOf(x) === k; }); }
+    while (ids.length < 2) ids.push(all.filter(function (p) { return ids.indexOf(p.id) < 0; })[0].id);
+    render(); var s = RD.$('#p' + i); s && s.focus();
+  });
+  render();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Warranty and returns | Radium concept demo</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="logo/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=sf4">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rdsf-sale',m[1]);if(localStorage.getItem('rdsf-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?v=sf4" defer></script>
+<script src="assets/site.js?v=sf4" defer></script>
+<style>
+.wr{display:grid;gap:8px;padding-top:12px;max-width:820px}
+.wr .box h2{font:500 21px/1.25 var(--f);margin-bottom:8px}
+.wr .box p{font-size:16px;line-height:1.55}
+.wr .box p+p{margin-top:10px}
+.ext{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ext div{border:1px solid var(--rule);border-radius:4px;padding:12px}
+.ext dt{font-size:15px;color:var(--ink2)}
+.ext dd{margin:4px 0 0;font-size:24px;line-height:1.1}
+.wr .talk{margin-top:0}
+@media (min-width:1024px){.wr{padding-top:24px;gap:16px}}
+</style>
+</head>
+<body data-nav="">
+<div id="hdr"></div>
+<main id="main">
+<div class="wrap wr">
+  <h1 class="h1">Warranty and returns</h1>
+  <section class="box" aria-labelledby="w1"><h2 id="w1">3-year warranty, parts and labour</h2>
+    <p>Every PC comes with a 3-year return-to-base warranty. If something goes wrong, we pay shipping both ways.</p>
+    <dl class="ext"><div><dt>3 years</dt><dd class="num">Included</dd></div><div><dt>4 years</dt><dd class="num">+$149</dd></div><div><dt>5 years</dt><dd class="num">+$249</dd></div></dl>
+  </section>
+  <section class="box" aria-labelledby="w2"><h2 id="w2">Lifetime tech support</h2>
+    <p>Call 1300 935 884 or email sales@radiumpcs.com.au, for as long as you own the PC.</p>
+  </section>
+  <section class="box" id="returns" aria-labelledby="w3"><h2 id="w3">Returns and damage</h2>
+    <p>Something not right, or arrived damaged? Contact us and we’ll sort it.</p>
+    <p>Your rights under the Australian Consumer Law aren’t affected.</p>
+  </section>
+  <div id="talk"></div>
+</div>
+</main>
+<div id="ftr"></div>
+<script>document.addEventListener('DOMContentLoaded', function () { RD.$('#talk').innerHTML = RD.talk(); });</script>
+</body>
+</html>
