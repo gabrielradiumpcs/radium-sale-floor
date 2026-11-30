@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
   h += '<div class="side"><div class="buy blk" id="buy"><h1 class="nm">' + esc(p.name) + '</h1>' +
     '<div class="prow"><b class="num" data-total></b><span>inc. GST</span></div>' + RD.rateLine('#reviews') +
     '<p class="ap" data-paylater></p>' +
-    (ws ? '' : '<p class="gift" data-sale><span class="pill or">Free</span>' + esc(D.campaign.short) + ' with this PC</p>') +
+    (ws ? '' : '<p class="gift" data-sale>' + esc(D.campaign.short) + ' with this PC</p>') +
     '<dl class="ks"><div><dt>Graphics</dt><dd>' + esc(RD.gpu(p)) + '</dd></div><div><dt>Processor</dt><dd>' + esc(p.cpu) + '</dd></div><div><dt>Memory</dt><dd data-mem></dd></div></dl>';
   if (!ws) {
     h += '<div class="fpsb" id="fps"><div class="fh"><h2>Estimated fps</h2><div class="seg" role="group" aria-label="Screen">' + [1080, 1440, 2160].map(function (r) {

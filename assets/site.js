@@ -432,7 +432,6 @@
     o = o || {};
     var gear = RD.isGear(p), sh = RD.ship(p), stk = '', fps = '';
     if (!gear && p.ship === 'rts') stk += '<span class="pill ok">Ready to ship</span>';
-    if (!gear && p.type !== 'w') stk += '<span class="pill or" data-sale>Free grills</span>';
     if (o.game && p.fps) {
       var res = o.res || p.tier, gname = D.games.filter(function (g) { return g.k === o.game; })[0].name;
       fps = '<span class="fp">' + p.fps[o.game][RD.resIdx[res]] + ' fps in ' + gname + ' at ' + RD.resName[res] + ', estimated</span>';

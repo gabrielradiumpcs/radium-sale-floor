@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var s = START[b.id], g = RB.opt(b, 'gpu', s.gpu), c = RB.opt(b, 'cpu', s.cpu), r = RB.opt(b, 'ram', s.ram), d = RB.opt(b, 'ssd', s.ssd), sh = RD.ship({ ship: 'bld' });
     var gname = st.play === 'all' ? 'the slowest of four games' : st.play ? D.games.filter(function (x) { return x.k === st.play; })[0].name : '';
     return '<a class="card' + (best ? ' best' : '') + '" href="build.html?base=' + b.id + '"><span class="im"><img src="' + RB.img(b, 500) + '" alt="' + RD.esc(b.name) + ' custom PC" loading="lazy"><span class="stk">' +
-      (best ? '<span class="pill ink">Best match</span>' : '') + '<span class="pill or" data-sale>Free grills</span></span></span>' +
+      (best ? '<span class="pill ink">Best match</span>' : '') + '</span></span>' +
       '<span class="tx"><b class="num pr">' + RD.fmt(b.price) + '</b><h3>' + RD.esc(b.name) + '</h3>' +
       '<span class="sp">' + RD.esc(g.n) + '<br>' + RD.esc(c.n) + '<br>' + RD.esc(r.n.replace(/ (G\.Skill|Lexar).*$/, '')) + ', ' + RD.esc(d.n.replace(' Lexar ', ' ').replace(/ \w+$/, '')) + ' SSD</span>' +
       (st.play ? '<span class="fp"><b>' + fpsOf(b) + '</b> fps in ' + gname + ' at ' + RD.resName[st.screen] + ', estimated</span>' : '') +
