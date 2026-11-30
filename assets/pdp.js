@@ -1,3 +1,11 @@
+/* Case sizes in mm, width x height x depth (concept figures). */
+function RD_DIMS(cs) {
+  var t = [['NR200', '185 × 292 × 376'], ['Terra', '128 × 217 × 338'], ['Fractal North', '215 × 469 × 447'], ['AP202', '205 × 461 × 350'],
+    ['Antec C8', '240 × 485 × 464'], ['Flux', '220 × 492 × 457'], ['DLM 22', '220 × 430 × 400'], ['CG330', '210 × 455 × 410'],
+    ['Focal', '205 × 395 × 400'], ['Athena', '220 × 440 × 410'], ['GC10M', '210 × 420 × 400'], ['Kudan', '210 × 410 × 395'], ['Talos', '215 × 480 × 440']];
+  for (var i = 0; i < t.length; i++) if (String(cs).indexOf(t[i][0]) > -1) return t[i][1] + ' mm';
+  return '210 × 430 × 400 mm';
+}
 /* Product page (gaming and workstation PCs): swipeable gallery of the real listing photos (build video as an optional
    last slide), buy block with estimated fps and a resolution switch, upgrades with +$, theme packs, fan grills,
    complete your setup (gear), what's in the price, specs, step up or down, sticky add-to-cart, edit from cart. */
@@ -150,7 +158,7 @@ document.addEventListener('DOMContentLoaded', function () {
       $$('[data-res]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.res === res); });
       $('[data-fps]').innerHTML = D.games.map(function (gm) { return '<div><dt>' + gm.name + '</dt><dd class="num">' + p.fps[gm.k][RD.resIdx[res]] + '</dd></div>'; }).join('');
     }
-    var rows = [['Graphics', p.gpu], ['Processor', p.cpu], ['Memory', optLabel('mem') + ' ' + p.ramType], ['Storage', optLabel('sto') + ' NVMe SSD' + (sel.sto2 ? ', plus ' + optLabel('sto2') + ' second SSD' : '')], ['Cooler', sel.cool === 'stock' ? 'Included cooler' : optLabel('cool')], ['Case', p.cs]];
+    var rows = [['Graphics', p.gpu], ['Processor', p.cpu], ['Memory', optLabel('mem') + ' ' + p.ramType], ['Storage', optLabel('sto') + ' NVMe SSD' + (sel.sto2 ? ', plus ' + optLabel('sto2') + ' second SSD' : '')], ['Cooler', sel.cool === 'stock' ? 'Included cooler' : optLabel('cool')], ['Case', p.cs], ['Size (W × H × D)', RD_DIMS(p.cs)]];
     if (p.fans) rows.push(['Fans', p.fans + ' × 120 mm']);
     rows.push(['Windows', sel.win === 'none' ? 'Not included' : optLabel('win')], ['Warranty', optLabel('war') + ', parts and labour']);
     if (!ws && sel.theme) rows.push(['Theme pack', RD.theme(sel.theme).name]);
