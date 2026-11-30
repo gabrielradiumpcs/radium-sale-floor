@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gear | Radium concept demo</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="logo/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=sf3">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rdsf-sale',m[1]);if(localStorage.getItem('rdsf-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?v=sf3" defer></script>
+<script src="assets/site.js?v=sf3" defer></script>
+<style>
+/* gear product page: one photo, a simple buy block, pairs with a PC */
+.crumb{display:none}
+.ph{background:#fff;height:330px}
+.ph img{width:100%;height:100%;object-fit:contain;padding:6%}
+.blk{background:var(--tile);padding:20px 16px;margin-top:8px}
+.blk>h2,.shd h2{font:500 19px/1.25 var(--f);letter-spacing:-.01em}
+.nm{font:500 24px/1.2 var(--f);letter-spacing:-.015em}
+.full{font-size:15px;line-height:1.4;color:var(--ink2);margin-top:4px}
+.prow{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.prow .num{font-size:36px;line-height:1.05}
+.prow span{font-size:15px;color:var(--ink2)}
+.ap{font-size:15px;line-height:1.4;color:var(--ink2);margin-top:4px}
+.ap b{font-weight:600;color:var(--ink)}
+dl.spec{margin-top:16px}
+.shipline{display:flex;align-items:flex-start;gap:8px;margin-top:16px;font-size:15px;line-height:1.4}
+.shipline .ic{color:var(--ok);width:20px;height:20px}
+.shipline b{font-weight:600;color:var(--ok)}
+.buyrow{display:grid;grid-template-columns:auto 1fr;gap:8px;margin-top:14px}
+.qty{margin:0;height:52px}
+.qty button{height:52px}
+.btn.pb{justify-content:space-between}
+.trust{margin-top:14px}
+.trust li{display:flex;align-items:center;gap:10px;min-height:32px;font-size:15px;line-height:1.35}
+.trust .ic{width:20px;height:20px;color:var(--ink2)}
+.shd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.shd .link{font-size:15px}
+.miss{padding:64px var(--gut);display:grid;gap:16px;justify-items:start}
+.dock .nm{display:none}
+.dock .btn{width:150px}
+@media (min-width:700px){.ph{height:440px}}
+@media (min-width:1024px){
+  .crumb{display:block;padding-top:12px}
+  .pd{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:24px;align-items:start}
+  .ph{height:auto;aspect-ratio:5/4;border-radius:4px;position:sticky;top:92px}
+  .blk{margin-top:0;border-radius:4px;padding:24px}
+  .nm{font-size:32px;line-height:1.1}
+  .prow .num{font-size:44px}
+  .more{margin-top:16px;display:grid;gap:16px}
+  .more .blk .rail{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dock .btn{width:200px}
+  .dock .nm{display:block;font:500 18px/1.2 var(--f);margin-right:auto}
+  .dock{justify-content:flex-end;gap:32px;padding-left:var(--gut);padding-right:var(--gut)}
+}
+</style>
+</head>
+<body data-nav="gear">
+<div id="hdr"></div>
+<main id="main"><div id="item"></div></main>
+<div class="dock" id="dock" aria-hidden="true"></div>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var D = RD.D, esc = RD.esc, box = RD.$('#item'), p = RD.item(RD.param('id') || '');
+  if (!p || !RD.isGear(p)) {
+    box.innerHTML = '<div class="miss"><h1 class="h2">We couldn’t find that item</h1><a class="btn" href="gear.html">Shop gear</a></div>';
+    RD.$('#dock').remove(); return;
+  }
+  document.title = p.short + ' | Radium concept demo';
+  RD.$$('.cats a').forEach(function (a) { if (a.getAttribute('href') === 'gear.html?cat=' + p.cat) a.setAttribute('aria-current', 'page'); else if (/cat=/.test(a.getAttribute('href'))) a.removeAttribute('aria-current'); });
+  var qty = 1, sh = RD.ship(p), cname = D.gcat[p.cat];
+  var pcs = RD.gaming.filter(function (q) { return p.cat !== 'monitors' || q.tier === p.tier; }).sort(function (a, b) { return a.price - b.price; }).slice(0, 4);
+  var more = D.gear.filter(function (q) { return q.cat === p.cat && q !== p; }).slice(0, 4);
+  box.innerHTML = '<nav class="crumb wrap-d" aria-label="Breadcrumb"><a class="link" href="gear.html?cat=' + p.cat + '">' + cname + '</a></nav>' +
+    '<div class="pd wrap-d"><div class="ph">' + RD.pic(p, { w: 900, eager: true, alt: p.name }) + '</div>' +
+    '<div class="blk buy"><h1 class="nm">' + esc(p.short) + '</h1><p class="full">' + esc(p.name) + '</p>' +
+    '<div class="prow"><b class="num">' + RD.fmt(p.price) + '</b><span>inc. GST</span></div><p class="ap" data-ap></p>' +
+    '<dl class="spec">' + p.specs.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
+    '<p class="shipline">' + RD.icon('truck') + '<span>' + esc(sh.range) + '</span></p>' +
+    '<div class="buyrow"><div class="qty" role="group" aria-label="Quantity"><button type="button" data-d="-1" aria-label="One fewer">' + RD.icon('minus') + '</button><span id="qn" aria-live="polite">1</span><button type="button" data-d="1" aria-label="One more">' + RD.icon('plus') + '</button></div>' +
+    '<button class="btn pb" type="button" id="add"><span>Add to cart</span><span data-total></span></button></div>' +
+    '<ul class="trust"><li>' + RD.icon('pin') + 'Pick up from Yarraville at checkout</li><li>' + RD.icon('check') + 'Afterpay and PayPal at checkout</li></ul></div></div>' +
+    '<div class="more wrap-d">' +
+    '<section class="blk" aria-labelledby="pp"><div class="shd"><h2 id="pp">' + (p.cat === 'monitors' ? 'PCs for this screen' : 'Pair it with a PC') + '</h2><a class="link" href="gaming-pcs.html' + (p.cat === 'monitors' ? '?screen=' + p.tier : '') + '">See all</a></div><div class="rail">' + pcs.map(function (q) { return RD.tile(q); }).join('') + '</div></section>' +
+    '<section class="blk" aria-labelledby="mo"><div class="shd"><h2 id="mo">More ' + cname.toLowerCase() + '</h2><a class="link" href="gear.html?cat=' + p.cat + '">See all</a></div><div class="rail">' + more.map(function (q) { return RD.tile(q); }).join('') + '</div></section></div>';
+  var dock = RD.$('#dock');
+  dock.innerHTML = '<span class="nm">' + esc(p.short) + '</span><div><b data-total></b><span class="l">' + esc(sh.short) + '</span></div><button class="btn" type="button" data-add>Add to cart</button>';
+  function render() {
+    var t = p.price * qty, q4 = p.price / 4;
+    RD.$$('[data-total]').forEach(function (e) { e.textContent = RD.fmt(t); });
+    RD.$('#qn').textContent = qty;
+    RD.$('[data-ap]').innerHTML = 'or 4 × <b>$' + q4.toLocaleString('en-AU', { minimumFractionDigits: q4 % 1 ? 2 : 0, maximumFractionDigits: 2 }) + '</b> with Afterpay or PayPal';
+    RD.$('[data-d="-1"]').disabled = qty < 2; RD.$('[data-d="1"]').disabled = qty > 8;
+  }
+  render();
+  function add() { RD.cart.add(p.id, { qty: qty }); RD.openCart(); }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-d]');
+    if (b && !b.disabled) { qty = Math.max(1, Math.min(9, qty + +b.getAttribute('data-d'))); render(); return; }
+    if (e.target.closest('#add')) add();
+  });
+  dock.addEventListener('click', function (e) { if (e.target.closest('[data-add]')) add(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      var on = !en[0].isIntersecting && en[0].boundingClientRect.top < 0;
+      dock.classList.toggle('on', on); dock.setAttribute('aria-hidden', !on);
+      document.body.style.paddingBottom = on ? '80px' : '';
+    }).observe(RD.$('#add'));
+  }
+});
+</script>
+</body>
+</html>
